@@ -1,37 +1,62 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>180 Go | Simulador Inteligente</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simule suas receitas e custos como motorista de aplicativo.">
+  <title>180 Go | Simulador de ganhos</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-<main>
-  <div class="card">
-    <h2>180 Go</h2>
-    <p class="subtitle">Simulador inteligente de corridas</p>
-
+  <main class="card">
+    <header>
+      <h1>180 Go</h1>
+      <p class="subtitle">Simulador de ganhos para motoristas de aplicativo</p>
+    </header>
     <form id="form">
-      <input type="text" id="origem" placeholder="Origem (ex: Centro)" required>
-      <input type="text" id="destino" placeholder="Destino (ex: Aeroporto)" required>
-
-      <label>Demanda</label>
-      <select id="demanda">
-        <option value="0.8">Baixa</option>
-        <option value="1" selected>Média</option>
-        <option value="1.3">Alta</option>
-        <option value="1.6">Muito Alta</option>
-      </select>
-
-      <button type="submit">Calcular corrida</button>
+      <div class="fields">
+        <div class="field">
+          <label for="km">Distância total por dia (km)</label>
+          <input id="km" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Ex.: 120" required>
+        </div>
+        <div class="field">
+          <label for="corridas">Corridas por dia</label>
+          <input id="corridas" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 15" required>
+        </div>
+        <div class="field">
+          <label for="horas">Horas trabalhadas por dia</label>
+          <input id="horas" type="number" min="0.01" max="24" step="0.01" inputmode="decimal" placeholder="Ex.: 8" required>
+        </div>
+        <div class="field">
+          <label for="custoKm">Custo por km (R$)</label>
+          <input id="custoKm" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 0,65" required>
+        </div>
+        <div class="field">
+          <label for="valorCorrida">Valor médio recebido por corrida (R$)</label>
+          <input id="valorCorrida" type="number" min="0" step="0.01" inputmode="decimal" value="12" required>
+        </div>
+        <div class="field">
+          <label for="dias">Dias trabalhados no mês</label>
+          <input id="dias" type="number" min="1" max="31" step="1" inputmode="numeric" value="22" required>
+        </div>
+      </div>
+      <p class="hint">Inclua combustível, desgaste e demais custos no custo por km. Informe o valor recebido após taxas da plataforma.</p>
+      <button type="submit">Calcular ganhos</button>
+      <p id="erro" role="alert"></p>
     </form>
-
-    <div id="resultado"></div>
-  </div>
-</main>
-
-<script src="script.js"></script>
+    <section id="resultado" class="result-box" aria-live="polite" aria-atomic="true" hidden>
+      <h2>Resultado estimado</h2>
+      <dl>
+        <div><dt>Receita diária</dt><dd id="receita"></dd></div>
+        <div><dt>Custo diário</dt><dd id="custo"></dd></div>
+        <div class="highlight"><dt>Saldo diário</dt><dd id="saldo"></dd></div>
+        <div><dt>Saldo por hora</dt><dd id="porHora"></dd></div>
+        <div><dt>Saldo mensal</dt><dd id="mensal"></dd></div>
+      </dl>
+      <p id="periodo" class="hint"></p>
+    </section>
+    <footer>Simulação manual. Não consulta preços, rotas ou demanda em tempo real. Os resultados dependem dos valores informados.</footer>
+  </main>
 </body>
 </html>
